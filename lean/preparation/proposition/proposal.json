@@ -1,0 +1,75 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Conjecture: this is a permutation of the natural numbers.",
+      "id": "source-claim",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∃ a : ℕ → ℕ, greedySquareRule a ∧ ∀ value : ℕ, 0 < value → ∃ i, a i = value",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-cb4b76864e906bc3ddf5ff215c3065dc623c81f8",
+  "reading": {
+    "en": {
+      "contribution": "The target uses the least unused positive successor and the sum of a finite set of prime divisors.",
+      "credit": "Robert Israel proposed the permutation conjecture. Giorgos Kalogeropoulos and Éric Angelini introduced the sequence.",
+      "motivation": "The conjecture asks whether every positive integer is eventually chosen by this fixed greedy rule.",
+      "statement": "There is a sequence following the stated rule in which each positive integer occurs. The rule already requires the values to be distinct.",
+      "title": "Permutation conjecture for the square prime-factor-sum sequence"
+    },
+    "zh": {
+      "contribution": "目标采用最小未用正整数后继及有限不同素因子的总和。",
+      "credit": "罗伯特·伊斯雷尔提出排列猜想。乔治奥斯·卡洛耶罗普洛斯与埃里克·安杰利尼定义了该序列。",
+      "motivation": "该猜想问这个固定贪心规则是否最终选到每个正整数。",
+      "statement": "存在一个遵循该规则的序列，其中每个正整数都出现。规则已经要求各项互不相同。",
+      "title": "不同素因子和为平方数的贪心序列的排列猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261214-062602-2C09-SquarePrimeFactorSumSequenceIsPermutation",
+  "review_scope": {
+    "boundary_cases": "One is the initial term. Zero is excluded from both the candidates and the range obligation. Repeated prime factors are counted once.",
+    "correspondence": {
+      "conclusion": "There is a sequence following the stated rule in which each positive integer occurs. The rule already requires the values to be distinct.",
+      "correspondence": "The source starts at index one. The Lean transition starts at index zero with the same initial value and next-term criterion.",
+      "definitions": "At each index, the next term is the least positive unused integer for which the sum of distinct prime factors of the two-term sum is a square.",
+      "hypotheses": "Start at one. At each step choose the least unused positive integer that makes the sum of distinct prime factors of the sum of adjacent terms a square.",
+      "reviewer": "site-review-pJg4DyrhJPGEfzELEUxmEV-YX2pLesWt-_-EMU25Flk",
+      "scope": "Robert Israel comment, line 6",
+      "source_statement": "Conjecture: this is a permutation of the natural numbers."
+    },
+    "dependencies": "Mathlib natural-number prime factors, finite sums, square predicate, and the least-element relation.",
+    "domains": "Natural numbers, with the index zero representing the first source term.",
+    "nonvacuity": "The first admissible successor is thirteen. The sequence exists because sums of the form seven times a positive power of two provide arbitrarily large admissible neighbors.",
+    "preparer": "site-publication-cb4b76864e906bc3ddf5ff215c3065dc623c81f8",
+    "reviewer": "site-review-pJg4DyrhJPGEfzELEUxmEV-YX2pLesWt-_-EMU25Flk",
+    "source_sha256": "66d541f35ab71d1d8c714d2b4cb8a85d551c638cc379a9d847288b4943816ef5",
+    "target_digest": "aa3159a5034f848d2b8211a854cb8a1b61ac6c77e5eb0a342a05f83d98523f42"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Robert Israel"
+    ],
+    "locator": "Robert Israel comment, line 6",
+    "path": "README.md",
+    "prior_credit": "Robert Israel proposed the permutation conjecture. Giorgos Kalogeropoulos and Éric Angelini introduced the sequence.",
+    "revision": "cb4b76864e906bc3ddf5ff215c3065dc623c81f8",
+    "sha256": "66d541f35ab71d1d8c714d2b4cb8a85d551c638cc379a9d847288b4943816ef5"
+  },
+  "source_digest": "66d541f35ab71d1d8c714d2b4cb8a85d551c638cc379a9d847288b4943816ef5",
+  "sources": {
+    "README.md": {
+      "sha256": "66d541f35ab71d1d8c714d2b4cb8a85d551c638cc379a9d847288b4943816ef5"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef greedyDistinctPrimeSum (n : ℕ) : ℕ :=\n  ∑ p ∈ n.primeFactors, p\n\ndef greedySquareRule (a : ℕ → ℕ) : Prop :=\n  a 0 = 1 ∧\n    ∀ i : ℕ, IsLeast\n      {value | 0 < value ∧ (∀ j ≤ i, a j ≠ value) ∧ IsSquare (greedyDistinctPrimeSum (a i + value))}\n      (a (i + 1))\n\ndef wishpool_target_prop : Prop :=\n  ∃ a : ℕ → ℕ, greedySquareRule a ∧ ∀ value : ℕ, 0 < value → ∃ i, a i = value\n",
+    "state": "preparing",
+    "target_digest": "aa3159a5034f848d2b8211a854cb8a1b61ac6c77e5eb0a342a05f83d98523f42"
+  },
+  "target_id": "proposition"
+}
