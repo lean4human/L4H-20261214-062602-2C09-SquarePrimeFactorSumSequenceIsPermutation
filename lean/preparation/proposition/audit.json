@@ -1,0 +1,25 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Lean index zero represents OEIS row one. All sequence values are positive by the initial condition and the successor predicate.",
+      "clause": "source-claim",
+      "conclusion": "The greedy sequence attains every positive natural number. Together with the explicit unusedness rule this is the stated permutation assertion.",
+      "definitions": "The sum ranges over the finite set of distinct prime divisors of the sum of adjacent terms. IsSquare expresses the required square condition.",
+      "dependencies": "Mathlib primeFactors, finite sums, IsLeast and IsSquare supply all arithmetic and order notions in the closed proposition.",
+      "hypotheses": "The sequence starts at one. Each successor is the least positive value distinct from all terms at earlier indices and satisfying the square condition.",
+      "nonvacuity": "The first successor thirteen gives adjacent sum fourteen and prime sum nine. Seven times any positive power of two has the same prime support. Taking the power large enough yields an admissible unused successor for any finite prefix.",
+      "quantifiers": "The outer existential ranges over functions on all natural indices. Coverage is universal over positive values, each with an existential occurrence index.",
+      "scope_and_credit": "The source is the fixed revision of A367949 by Giorgos Kalogeropoulos and Éric Angelini. Its sixth line attributes the full permutation conjecture to Robert Israel.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "78e021bced833f518a8915cff37d1fe5f749d7cc0955484a3b5369fbd318483c",
+  "repository": "lean4human/L4H-20261214-062602-2C09-SquarePrimeFactorSumSequenceIsPermutation",
+  "reviewer_operation": "site-review-pJg4DyrhJPGEfzELEUxmEV-YX2pLesWt-_-EMU25Flk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The edition specifies a greedy sequence and then asks if it is a permutation of the positive integers. The closed Lean proposition asserts that some sequence satisfies the exact greedy rule and contains every positive integer. The rule itself guarantees that each value occurs at most once.",
+  "source_digest": "66d541f35ab71d1d8c714d2b4cb8a85d551c638cc379a9d847288b4943816ef5",
+  "target_id": "proposition"
+}
