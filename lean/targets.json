@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-062602-2C09-SquarePrimeFactorSumSequenceIsPermutation",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "aa3159a5034f848d2b8211a854cb8a1b61ac6c77e5eb0a342a05f83d98523f42",
+      "source": {
+        "revision": "cb4b76864e906bc3ddf5ff215c3065dc623c81f8",
+        "path": "README.md",
+        "sha256": "66d541f35ab71d1d8c714d2b4cb8a85d551c638cc379a9d847288b4943816ef5",
+        "authors": [
+          "Robert Israel"
+        ],
+        "locator": "Robert Israel comment, line 6",
+        "prior_credit": "Robert Israel proposed the permutation conjecture. Giorgos Kalogeropoulos and Éric Angelini introduced the sequence."
+      },
+      "reading": {
+        "en": {
+          "statement": "There is a sequence following the stated rule in which each positive integer occurs. The rule already requires the values to be distinct.",
+          "title": "Permutation conjecture for the square prime-factor-sum sequence",
+          "value": "The conjecture asks whether every positive integer is eventually chosen by this fixed greedy rule."
+        },
+        "zh": {
+          "statement": "存在一个遵循该规则的序列，其中每个正整数都出现。规则已经要求各项互不相同。",
+          "title": "不同素因子和为平方数的贪心序列的排列猜想",
+          "value": "该猜想问这个固定贪心规则是否最终选到每个正整数。"
+        }
+      }
+    }
+  }
 }
